@@ -1,6 +1,10 @@
 const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL || '/api';
 const API_BASE_URL = configuredBaseUrl.replace(/\/$/, '');
 
+export function apiUrl(path) {
+  return `${API_BASE_URL}${path}`;
+}
+
 export class ApiClientError extends Error {
   constructor(message, { code = 'REQUEST_FAILED', status = 0, details = {} } = {}) {
     super(message);
@@ -19,7 +23,7 @@ export async function apiRequest(path, options = {}) {
 
   let response;
   try {
-    response = await fetch(`${API_BASE_URL}${path}`, { ...options, headers });
+    response = await fetch(apiUrl(path), { ...options, headers });
   } catch (error) {
     if (error.name === 'AbortError') {
       throw error;

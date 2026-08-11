@@ -1,4 +1,8 @@
-import { apiRequest } from './client.js';
+import { apiRequest, apiUrl } from './client.js';
+
+export function getInvitationEventsUrl(playerId) {
+  return apiUrl(`/players/${encodeURIComponent(playerId)}/invitation-events`);
+}
 
 export async function getPlayerInvitations(playerId, options = {}) {
   const response = await apiRequest(

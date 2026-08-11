@@ -6,19 +6,24 @@ function useRemoteResource(load, dependencies) {
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState(null);
 
-  const reload = useCallback(async (signal) => {
-    setStatus('loading');
-    setError(null);
+  const reload = useCallback(async (signal, { quiet = false } = {}) => {
+    if (!quiet) {
+      setStatus('loading');
+      setError(null);
+    }
     try {
       const result = await load(signal);
       setData(result);
       setStatus('ready');
+      setError(null);
       return result;
     } catch (caughtError) {
       if (caughtError.name === 'AbortError') return null;
-      setData(null);
-      setError(caughtError);
-      setStatus('error');
+      if (!quiet) {
+        setData(null);
+        setError(caughtError);
+        setStatus('error');
+      }
       return null;
     }
   // The caller supplies the exact request identity dependencies.
@@ -38,7 +43,13 @@ function useRemoteResource(load, dependencies) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reload]);
 
-  return { data, status, error, reload: () => reload() };
+  return {
+    data,
+    status,
+    error,
+    reload: () => reload(),
+    refreshQuietly: () => reload(undefined, { quiet: true }),
+  };
 }
 
 export function usePlayerInvitations(playerId) {

@@ -36,6 +36,10 @@ export default function LandingPage() {
               <span aria-hidden="true">→</span>
             </Link>
             <Link className="button button--secondary" to="/inbox">View player inbox</Link>
+            <Link className="button button--whatsapp" to="/whatsapp">
+              <span className="button__chat-mark" aria-hidden="true">●</span>
+              Try WhatsApp-style demo
+            </Link>
           </div>
           <p className="hero__note">No group-chat chasing. No public phone lists.</p>
         </div>

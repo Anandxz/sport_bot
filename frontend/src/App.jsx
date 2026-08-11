@@ -9,10 +9,12 @@ import LandingPage from './pages/LandingPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import OrganizerDashboardPage from './pages/OrganizerDashboardPage.jsx';
 import SubscribePage from './pages/SubscribePage.jsx';
+import WhatsAppExperiencePage from './features/whatsapp/WhatsAppExperiencePage.jsx';
 
 export default function App() {
   return (
     <Routes>
+      <Route path="/whatsapp" element={<WhatsAppExperiencePage />} />
       <Route element={<AppShell />}>
         <Route index element={<LandingPage />} />
         <Route path="/subscribe" element={<SubscribePage />} />
